@@ -1,0 +1,365 @@
+---
+import Icon from './Icon.astro';
+import { technologyMarks } from '../data/technology-marks';
+import type { Portfolio } from '../data/portfolio';
+
+interface Props {
+  labels: Portfolio['technology'];
+}
+
+const { labels } = Astro.props;
+---
+
+<div class="technology-strip" data-technology-strip>
+  <div class="technology-controls" hidden>
+    <div class="technology-help" data-motion-help hidden>
+      <button
+        type="button"
+        data-motion-help-button
+        aria-label={labels.helpLabel}
+        aria-controls="technology-motion-help"
+        aria-expanded="false"
+      >
+        <Icon name="help" />
+      </button>
+      <p
+        id="technology-motion-help"
+        class="technology-tooltip"
+        data-motion-hint
+        data-playing={labels.playingHint}
+        data-paused={labels.pausedHint}
+        role="tooltip"
+        hidden
+      >
+        {labels.playingHint}
+      </p>
+      <span data-motion-state aria-hidden="true" hidden>
+        {labels.pausedState}
+      </span>
+    </div>
+    <div class="technology-arrows">
+      <button
+        type="button"
+        data-strip-prev
+        aria-label={labels.previous}
+        aria-controls="technology-track"
+      >
+        <Icon />
+      </button>
+      <button
+        type="button"
+        data-strip-next
+        aria-label={labels.next}
+        aria-controls="technology-track"
+      >
+        <Icon />
+      </button>
+    </div>
+  </div>
+
+  <div class="technology-frame">
+    <button
+      type="button"
+      class="technology-toggle"
+      data-strip-toggle
+      aria-label={labels.motionLabel}
+      aria-describedby="technology-motion-help"
+      aria-pressed="false"
+      aria-controls="technology-track"
+      hidden
+    ></button>
+    <div
+      id="technology-track"
+      class="technology-viewport swiper"
+      role="region"
+      aria-label={labels.label}
+      tabindex="0"
+    >
+      <ul class="technology-marks swiper-wrapper" role="list">
+        {technologyMarks.map((mark) => (
+          <li
+            class="technology-mark swiper-slide"
+            style={{
+              '--mark-color': mark.color,
+            }}
+          >
+            {mark.image && mark.wordmark ? (
+              <span
+                class="technology-logo technology-logo--wordmark technology-logo--masked"
+                style={{ '--wordmark-image': `url("${mark.image}")` }}
+                aria-hidden="true"
+              ></span>
+            ) : mark.image ? (
+              <img
+                class="technology-logo technology-logo--next"
+                src={mark.image}
+                alt=""
+                width="42"
+                height="42"
+                draggable="false"
+              />
+            ) : (
+              <svg
+                class:list={[
+                  'technology-logo',
+                  mark.wordmark && 'technology-logo--wordmark',
+                ]}
+                viewBox={mark.viewBox ?? '0 0 24 24'}
+                width="38"
+                height="38"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d={mark.path} transform={mark.transform} />
+              </svg>
+            )}
+            <div class="technology-name">
+              {mark.name}
+              {mark.detail && <span>{mark.detail}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ul class="sr-only" data-technology-list hidden role="list">
+        {technologyMarks.map(({ name, detail }) => (
+          <li>{detail ? `${name} / ${detail}` : name}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <p class="sr-only" data-technology-status role="status"></p>
+</div>
+
+<style>
+  .technology-strip {
+    min-inline-size: 0;
+  }
+
+  .technology-controls,
+  .technology-arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .technology-controls {
+    justify-content: flex-end;
+    margin-block-end: 12px;
+  }
+
+  .technology-help {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-end: auto;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .technology-help button {
+    display: grid;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .technology-tooltip {
+    position: absolute;
+    z-index: 3;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    inline-size: max-content;
+    max-inline-size: min(14rem, calc(100vw - 36px));
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface-raised);
+    color: var(--text);
+  }
+
+  .technology-arrows button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 600 14px/1 var(--body);
+    cursor: pointer;
+  }
+
+  .technology-controls button[aria-disabled='true'] {
+    color: var(--muted);
+    cursor: default;
+  }
+
+  .technology-controls button:hover:not([aria-disabled='true']) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .technology-controls button:active:not([aria-disabled='true']) {
+    background: var(--surface-raised);
+  }
+
+  .technology-controls button:focus-visible,
+  .technology-viewport:focus-visible,
+  .technology-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .technology-frame {
+    position: relative;
+  }
+
+  .technology-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  [data-strip-prev] :global(svg) {
+    rotate: 180deg;
+  }
+
+  .technology-viewport {
+    --swiper-wrapper-transition-timing-function: linear;
+    border-block: 1px solid var(--line-strong);
+    overscroll-behavior-x: contain;
+  }
+
+  .technology-viewport:not(.swiper-initialized) {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .technology-marks {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transition-timing-function: linear;
+  }
+
+  .technology-mark {
+    display: grid;
+    flex: 0 0 116px;
+    inline-size: 116px;
+    min-block-size: 138px;
+    grid-template-rows: 44px 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 5px 16px;
+    border-inline-end: 1px solid var(--line);
+    scroll-snap-align: start;
+  }
+
+  .technology-logo {
+    color: var(--muted);
+    fill: currentColor;
+    border-radius: 50%;
+  }
+
+  .technology-logo--wordmark {
+    width: 78px;
+    height: 44px;
+  }
+
+  .technology-logo--masked {
+    border-radius: 0;
+    background-color: currentColor;
+    mask: var(--wordmark-image) center / contain no-repeat;
+  }
+
+  .technology-logo--next {
+    filter: brightness(0.72);
+  }
+
+  .technology-name {
+    align-self: start;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .technology-name span {
+    display: block;
+    margin-block-start: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .technology-mark:hover .technology-logo {
+      color: var(--mark-color);
+    }
+
+    .technology-mark:hover .technology-logo--next {
+      filter: none;
+    }
+  }
+
+  .technology-strip:has(button:focus-visible)
+    .technology-mark:global(.swiper-slide-active)
+    .technology-logo {
+    color: var(--mark-color);
+  }
+
+  .technology-strip:has(button:focus-visible)
+    .technology-mark:global(.swiper-slide-active)
+    .technology-logo--next {
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .technology-logo {
+      transition:
+        color 160ms ease-out,
+        filter 160ms ease-out;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .technology-logo--masked {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .technology-controls button {
+      border-color: ButtonText;
+    }
+
+    .technology-controls button:focus-visible,
+    .technology-viewport:focus-visible,
+    .technology-toggle:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/technology-strip';
+</script>

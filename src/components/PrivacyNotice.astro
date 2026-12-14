@@ -1,0 +1,95 @@
+---
+import type { Language } from '../data/portfolio';
+import '../styles/global.css';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const copy =
+  language === 'es'
+    ? {
+        lang: 'es-AR',
+        title: 'Privacidad',
+        path: '/privacidad/',
+        contact: '/#contacto',
+        back: 'Volver a contacto',
+        message:
+          'Uso los datos que ingresás en el formulario para responder tu consulta.',
+        protection:
+          'El formulario usa Cloudflare Turnstile para verificar los envíos y reducir el tráfico automatizado. Cloudflare procesa señales del navegador y de la conexión para esa verificación.',
+        addendum: 'Anexo de Privacidad de Turnstile',
+      }
+    : {
+        lang: 'en',
+        title: 'Privacy',
+        path: '/en/privacy/',
+        contact: '/en/#contact',
+        back: 'Back to contact',
+        message:
+          'I use the information you enter in the contact form to respond to your inquiry.',
+        protection:
+          'The form uses Cloudflare Turnstile to verify submissions and reduce automated traffic. Cloudflare processes browser and connection signals for this verification.',
+        addendum: 'Turnstile Privacy Addendum',
+      };
+---
+
+<!doctype html>
+<html lang={copy.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.title} | Diego Gelvez</title>
+    <link rel="canonical" href={new URL(copy.path, Astro.site)} />
+    <link
+      rel="alternate"
+      hreflang="es-AR"
+      href={new URL('/privacidad/', Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={new URL('/en/privacy/', Astro.site)}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="privacy-notice">
+      <h1>{copy.title}</h1>
+      <p>{copy.message}</p>
+      <p>{copy.protection}</p>
+      <p>
+        <a href="https://www.cloudflare.com/turnstile-privacy-policy/">
+          {copy.addendum}
+        </a>
+      </p>
+      <a href={copy.contact}>{copy.back}</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  .privacy-notice {
+    inline-size: min(calc(100% - 44px), 42rem);
+    margin-inline: auto;
+    padding-block: clamp(44px, 8vw, 96px);
+  }
+
+  .privacy-notice h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-block-end: 24px;
+  }
+
+  .privacy-notice p {
+    margin-block-end: 16px;
+    color: var(--text-secondary);
+  }
+
+  .privacy-notice > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--accent);
+  }
+</style>

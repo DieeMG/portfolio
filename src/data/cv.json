@@ -1,0 +1,98 @@
+{
+  "es": {
+    "lang": "es-AR",
+    "name": "DIEGO GELVEZ",
+    "title": "Desarrollador Web | Sitios, Sistemas Web, Integraciones y WordPress",
+    "location": "Córdoba, Argentina (Remoto)",
+    "summary": {
+      "title": "RESUMEN PROFESIONAL",
+      "body": "Desarrollador Web con experiencia desde 2021 en el desarrollo de sitios institucionales, sistemas y aplicaciones web, plataformas de e-commerce e integraciones con APIs y CRM. Experiencia trabajando de forma remota tanto en agencia (Grupo NODS) como de manera independiente para clientes de distintos rubros. Especializado en desarrollo frontend, PHP, arquitectura WordPress integral (temas personalizados y optimizados, CMS headless, ACF y WooCommerce), automatizaciones y flujos de desarrollo asistidos por IA con foco en rendimiento, accesibilidad y SEO técnico."
+    },
+    "experience": {
+      "title": "EXPERIENCIA PROFESIONAL",
+      "jobs": [
+        {
+          "role": "Web Developer - Grupo NODS",
+          "period": "Enero 2022 - Actualidad | Remoto",
+          "bullets": [
+            "Colaboro con el equipo en el desarrollo de landing pages, sitios institucionales completos y tiendas WooCommerce para universidades de distintos países.",
+            "Contribuyo al desarrollo de temas de WordPress con bloques nativos de Gutenberg y bloques reutilizables.",
+            "Uso Astro con frecuencia para landing pages y Next.js para aplicaciones internas.",
+            "Participo en integraciones con APIs y servicios externos como HubSpot y Doppler, y con otros CRM."
+          ]
+        },
+        {
+          "role": "Web Developer - Freelance",
+          "period": "Agosto 2021 - Actualidad | Remoto",
+          "bullets": [
+            "Desarrollo de sistemas y aplicaciones web a medida para la gestión operativa, el reporte de errores y la elaboración de cotizaciones.",
+            "Desarrollo de sitios institucionales, sitios de una sola página, landing pages y tiendas online.",
+            "Integración de sitios y aplicaciones con distintas APIs externas.",
+            "Mantenimiento mensual de sitios, tiendas online y aplicaciones, con soporte técnico, refactorización y mejoras."
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "title": "HABILIDADES TÉCNICAS",
+      "bullets": [
+        "Frontend: HTML, CSS, Sass, JavaScript, Astro, Next.js, React, Bootstrap, HTML semántico, Accesibilidad web, SEO técnico.",
+        "Backend, CMS y Datos: PHP, WordPress (temas personalizados, CMS headless, Gutenberg, ACF, WP-CLI), WooCommerce.",
+        "Integraciones y Sistemas: REST APIs, AJAX, Webhooks, HubSpot, Doppler, plataformas LMS, integración de APIs de IA.",
+        "Flujo de Trabajo e Infraestructura: Git, GitHub, Docker, DDEV, Linux, Cloudflare, Railway, desarrollo asistido por IA (Claude, Codex, OpenCode)."
+      ]
+    },
+    "language": {
+      "title": "IDIOMAS",
+      "body": "Español: Nativo."
+    }
+  },
+  "en": {
+    "lang": "en",
+    "name": "DIEGO GELVEZ",
+    "title": "Web Developer | Websites, Web Systems, Integrations & WordPress",
+    "location": "Córdoba, Argentina (Remote)",
+    "summary": {
+      "title": "PROFESSIONAL SUMMARY",
+      "body": "Web Developer building institutional websites, custom web systems and applications, e-commerce stores, and API/CRM integrations since 2021. Experienced working remotely both in an agency environment (Grupo NODS) and independently for clients across multiple industries. Skilled in frontend development, PHP, end-to-end WordPress engineering (custom optimized themes, headless CMS, ACF, and WooCommerce), workflow automation, and AI-assisted development with a strong focus on web performance, accessibility, and technical SEO."
+    },
+    "experience": {
+      "title": "WORK EXPERIENCE",
+      "jobs": [
+        {
+          "role": "Web Developer - Grupo NODS",
+          "period": "January 2022 - Present | Remote",
+          "bullets": [
+            "Work with the team to build landing pages, full institutional websites, and WooCommerce stores for universities in several countries.",
+            "Contribute to WordPress theme development using native Gutenberg blocks and reusable blocks.",
+            "Regularly use Astro for landing pages and Next.js for internal applications.",
+            "Contribute to integrations with external APIs, services such as HubSpot and Doppler, and other CRM platforms."
+          ]
+        },
+        {
+          "role": "Web Developer - Freelance",
+          "period": "August 2021 - Present | Remote",
+          "bullets": [
+            "Build custom web systems and applications for operations management, bug reporting, and quote preparation.",
+            "Develop institutional websites, single-page sites, landing pages, and online stores.",
+            "Integrate websites and applications with external APIs.",
+            "Provide monthly maintenance for websites, online stores, and applications, including technical support, refactoring, and enhancements."
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "title": "TECHNICAL SKILLS",
+      "bullets": [
+        "Frontend: HTML, CSS, Sass, JavaScript, Astro, Next.js, React, Bootstrap, Semantic HTML, Web Accessibility, Technical SEO.",
+        "Backend, CMS & Data: PHP, WordPress (Custom Themes, Headless CMS, Gutenberg, ACF, WP-CLI), WooCommerce.",
+        "Integrations & Systems: REST APIs, AJAX, Webhooks, HubSpot, Doppler, LMS Platforms, AI API Integrations.",
+        "Workflow & Infrastructure: Git, GitHub, Docker, DDEV, Linux, Cloudflare, Railway, AI-Assisted Development (Claude, Codex, OpenCode)."
+      ]
+    },
+    "language": {
+      "title": "LANGUAGES",
+      "body": "Spanish: Native."
+    }
+  }
+}

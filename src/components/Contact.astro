@@ -1,0 +1,255 @@
+---
+import Icon from './Icon.astro';
+import { publicEmail, whatsappLink } from '../data/contact';
+import { inquiryTypes, limits } from '../data/contact-contract.mjs';
+import { invisibleTestSitekey } from '../data/turnstile.mjs';
+import type { Language, Portfolio } from '../data/portfolio';
+
+interface Props {
+  copy: Portfolio;
+  language: Language;
+}
+
+const {
+  copy: { contact, newTab },
+  language,
+} = Astro.props;
+const whatsapp = whatsappLink(language);
+const testTurnstile =
+  import.meta.env.DEV || import.meta.env.PUBLIC_TURNSTILE_LOCAL_TEST === 'true';
+const publicSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
+const turnstileSitekey = testTurnstile
+  ? invisibleTestSitekey
+  : /^[123]x0+(AA|AB|BB|FF)$/.test(publicSitekey ?? '')
+    ? undefined
+    : publicSitekey;
+const configuredEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim();
+const endpoint =
+  configuredEndpoint && /^\/(?!\/)[a-zA-Z0-9/_-]+$/.test(configuredEndpoint)
+    ? configuredEndpoint
+    : import.meta.env.DEV
+      ? '/api/contact'
+      : '';
+const canSubmit = Boolean(endpoint && turnstileSitekey);
+const profiles = [
+  ...(whatsapp ? [{ label: 'WhatsApp', href: whatsapp }] : []),
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dieemg/' },
+  { label: 'GitHub', href: 'https://github.com/dieemg' },
+];
+---
+
+<div class="contact-grid">
+  <div class="contact-details">
+    <p class="contact-intro">
+      <span class="status-dot" aria-hidden="true"></span>
+      {contact.status}
+    </p>
+    <h2 id="contact-title">{contact.title}</h2>
+    <p class="contact-summary">{contact.intro}</p>
+
+    <div class="contact-email-block">
+      <a class="contact-email" href={`mailto:${publicEmail}`}>
+        {publicEmail}
+      </a>
+      <button
+        class="button button-copy"
+        type="button"
+        hidden
+        data-copy-email={publicEmail}
+        data-copied-label={contact.copied}
+        data-copy-error={contact.copyError}
+      >
+        <Icon name="copy" /> <span>{contact.copy}</span>
+      </button>
+      <span class="sr-only" id="copy-status" role="status"></span>
+    </div>
+
+    <div class="contact-links-group">
+      <div class="contact-links">
+        {profiles.map(({ href, label }) => (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {label} <Icon name="external" />{' '}
+            <span class="sr-only"> {newTab}</span>
+          </a>
+        ))}
+      </div>
+      <div class="contact-downloads">
+        {contact.cvs.map(({ href, label }) => (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {label} <Icon name="download" />{' '}
+            <span class="sr-only"> {newTab}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-panel">
+    <h3>{contact.formTitle}</h3>
+    {
+      canSubmit ? (
+        <>
+          <p class="form-note" id="contact-note">{contact.formNote}</p>
+          <noscript><p class="form-note">{contact.offline}</p></noscript>
+        </>
+      ) : (
+        <p class="form-note" id="contact-note">{contact.offline}</p>
+      )
+    }
+    <form
+      class="contact-form"
+      method="post"
+      action={canSubmit ? endpoint : undefined}
+      data-endpoint={canSubmit ? endpoint : undefined}
+      aria-describedby="contact-note"
+      hidden
+    >
+      <input type="hidden" name="language" value={language} />
+      <div hidden>
+        <label for="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="contact-name">{contact.nameLabel}</label>
+          <input
+            id="contact-name"
+            name="name"
+            required
+            maxlength={limits.name}
+            autocomplete="given-name"
+            placeholder={contact.namePh}
+          />
+          <span class="field-error" id="contact-name-error" hidden>
+            {contact.errName}
+          </span>
+        </div>
+        <div class="field">
+          <label for="contact-surname">{contact.surnameLabel}</label>
+          <input
+            id="contact-surname"
+            name="surname"
+            required
+            maxlength={limits.name}
+            autocomplete="family-name"
+            placeholder={contact.surnamePh}
+          />
+          <span class="field-error" id="contact-surname-error" hidden>
+            {contact.errSurname}
+          </span>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="contact-email">{contact.emailLabel}</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            maxlength={limits.email}
+            autocomplete="email"
+            placeholder={contact.emailPh}
+          />
+          <span class="field-error" id="contact-email-error" hidden>
+            {contact.errEmail}
+          </span>
+        </div>
+        <div class="field">
+          <label for="contact-phone">{contact.phoneLabel}</label>
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            maxlength={limits.phone}
+            autocomplete="tel"
+          />
+          <span class="field-error" id="contact-phone-error" hidden>
+            {contact.errPhone}
+          </span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="contact-type">{contact.typeLabel}</label>
+        <select id="contact-type" name="type">
+          <option value="">{contact.typePlaceholder}</option>
+          {Object.entries(inquiryTypes).map(([value, labels]) => (
+            <option value={value}>{labels[language]}</option>
+          ))}
+        </select>
+        <span class="field-error" id="contact-type-error" hidden>
+          {contact.errorType}
+        </span>
+      </div>
+      <div class="field">
+        <label for="contact-message">{contact.msgLabel}</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          minlength={limits.minMessage}
+          maxlength={limits.message}
+        ></textarea>
+        <span class="field-error" id="contact-message-error" hidden>
+          {contact.errMsg}
+        </span>
+      </div>
+      <div>
+        <div
+          data-contact-turnstile
+          data-sitekey={turnstileSitekey}
+          data-local-test={String(testTurnstile)}
+          data-language={language}
+        ></div>
+        <button
+          type="submit"
+          class="button button-primary"
+          data-busy-label={contact.submitting}
+        >
+          <span>{contact.submit}</span> <Icon name="arrow" />
+        </button>
+      </div>
+      <div class="form-feedback" role="status">
+        <p class="is-success" hidden>
+          {contact.success}
+        </p>
+      </div>
+      <div class="form-feedback" role="alert">
+        <p class="is-verification-error" hidden>
+          {contact.verificationError}
+        </p>
+        <p class="is-error" hidden>
+          {contact.errorIntro}{' '}
+          <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
+          {whatsapp && (
+            <>
+              {' '}
+              {contact.errorWhatsApp}{' '}
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                WhatsApp<span class="sr-only"> {newTab}</span>
+              </a>
+            </>
+          )}
+          .
+        </p>
+      </div>
+    </form>
+    <p class="form-note">
+      {contact.privacyLead}{' '}
+      <a href={language === 'es' ? '/privacidad/' : '/en/privacy/'}>
+        {contact.privacyLabel}
+      </a>
+      .
+    </p>
+  </div>
+</div>
+
+<script>
+  import '../scripts/contact';
+</script>

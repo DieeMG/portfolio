@@ -1,0 +1,62 @@
+---
+interface Props {
+  name?:
+    | 'arrow'
+    | 'external'
+    | 'download'
+    | 'location'
+    | 'home'
+    | 'profile'
+    | 'experience'
+    | 'specialty'
+    | 'ai'
+    | 'stack'
+    | 'education'
+    | 'contact'
+    | 'more'
+    | 'help'
+    | 'copy'
+    | 'remote'
+    | 'menu'
+    | 'close';
+}
+
+const { name = 'arrow' } = Astro.props;
+const paths = {
+  arrow: 'M5 12h14m-5-5 5 5-5 5',
+  external:
+    'M14 5h5v5M19 5 10 14M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5',
+  download: 'M12 4v11m0 0 4-4m-4 4-4-4M5 19h14',
+  location:
+    'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  home: 'm4 10 8-6 8 6v9H5v-9Zm5 9v-5h6v5',
+  profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c.7-4 3-6 7-6s6.3 2 7 6',
+  experience: 'M9 7V5h6v2m-11 3h16v9H4v-9Zm0 4c5 2 11 2 16 0',
+  specialty: 'M4 5h6v6H4V5Zm10 0h6v6h-6V5ZM4 15h6v5H4v-5Zm10 0h6v5h-6v-5Z',
+  ai: 'm12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4L12 3Zm6 10 .8 2.2L21 16l-2.2.8L18 19l-.8-2.2L15 16l2.2-.8L18 13ZM6 14l.8 2.2L9 17l-2.2.8L6 20l-.8-2.2L3 17l2.2-.8L6 14Z',
+  stack: 'm12 3 8 4-8 4-8-4 8-4Zm-8 9 8 4 8-4M4 17l8 4 8-4',
+  education: 'm3 9 9-5 9 5-9 5-9-5Zm4 2v5c3 2 7 2 10 0v-5m4-2v7',
+  contact: 'M4 6h16v12H4V6Zm0 1 8 6 8-6',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 8v5m0-8h.01',
+  copy: 'M9 9h10v10H9V9Zm-4 6H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
+  remote:
+    'M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9 16a4 4 0 0 1 6 0M12 20h.01',
+  menu: 'M4 8h16M4 16h16',
+  close: 'm6 6 12 12M6 18 18 6',
+};
+---
+
+<svg
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>

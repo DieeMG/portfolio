@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { portfolio, type Language, type Portfolio } from '../data/portfolio';
+
+interface Props {
+  language: Language;
+  copy: Portfolio;
+}
+
+const { language, copy } = Astro.props;
+const icons = {
+  hero: 'home',
+  about: 'profile',
+  experience: 'experience',
+  services: 'specialty',
+  workflow: 'ai',
+  technology: 'stack',
+  education: 'education',
+  contact: 'contact',
+} as const;
+
+const items = copy.nav
+  .filter((item) => !item.optional || copy.education.items.length > 0)
+  .map((item) => {
+    const key = item.key as keyof typeof icons;
+    return { ...item, id: copy.anchors[key], icon: icons[key] };
+  });
+
+const languages = [
+  { key: 'es', label: 'ES', action: 'Cambiar a español', active: 'Español' },
+  { key: 'en', label: 'EN', action: 'Switch to English', active: 'English' },
+] as const;
+---
+
+<header class="app-header">
+  <a class="brand" href={`#${copy.anchors.hero}`} aria-label={copy.brandAria}>
+    <span class="brand-mark" aria-hidden="true">
+      DG
+    </span>
+    <span>Diego Gelvez</span>
+  </a>
+
+  <nav class="dock" id="navigation" aria-label={copy.navAria}>
+    <span class="dock-indicator" aria-hidden="true"></span>
+    {items.map((item) => (
+      <a
+        class:list={['dock-link', item.primary && 'dock-primary']}
+        href={`#${item.id}`}
+        data-section={item.id}
+        aria-label={item.label}
+        title={item.label}
+      >
+        <Icon name={item.icon} />
+        <span>{item.label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <details class="dock-more">
+    <summary aria-label={copy.moreAria}>
+      <Icon name="more" />
+      <span>{copy.moreLabel}</span>
+    </summary>
+    <nav aria-label={copy.moreAria}>
+      {items
+        .filter((item) => !item.primary)
+        .map((item) => (
+          <a href={`#${item.id}`} data-section={item.id}>
+            <Icon name={item.icon} />
+            <span>{item.label}</span>
+          </a>
+        ))}
+    </nav>
+  </details>
+
+  <nav class="lang-switch" aria-label={copy.langAria}>
+    {languages.map(({ key, label, action, active }) => (
+      <a
+        href={`${portfolio[key].path}?lang=${key}`}
+        lang={portfolio[key].htmlLang}
+        hreflang={portfolio[key].htmlLang}
+        aria-current={key === language ? 'page' : undefined}
+        aria-label={key === language ? active : action}
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  import '../scripts/language';
+</script>

@@ -1,1 +1,9 @@
-assets/keys.php
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+.impeccable/
+*.log

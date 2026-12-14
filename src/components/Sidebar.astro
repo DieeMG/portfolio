@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+---
+
+<header class="sidebar">
+  <a class="identity" href="#inicio" aria-label="Diego Gelvez, inicio">
+    Diego Gelvez<span>Web Developer</span>
+  </a>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="navigation"
+  >
+    <span>Menú</span>
+    <Icon name="menu" />
+  </button>
+  <nav id="navigation" aria-label="Navegación principal">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#que-hago">Qué hago</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="sidebar-context">
+    <p>
+      <Icon name="location" />
+      Córdoba, Argentina
+    </p>
+    <p>
+      <Icon name="remote" />
+      Trabajo remoto
+    </p>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#navigation');
+  const close = () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    nav?.classList.remove('is-open');
+  };
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+  });
+  nav
+    ?.querySelectorAll('a')
+    .forEach((link) => link.addEventListener('click', close));
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      toggle?.getAttribute('aria-expanded') === 'true'
+    ) {
+      close();
+      toggle.focus();
+    }
+  });
+  matchMedia('(min-width: 901px)').addEventListener('change', close);
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('#navigation a'),
+  ];
+  const sections = [
+    ...document.querySelectorAll<HTMLElement>('main > section[id]'),
+  ];
+  let queued = false;
+  const markCurrent = () => {
+    const passed = sections.filter(
+      (section) => section.getBoundingClientRect().top <= innerHeight * 0.35,
+    );
+    const current = passed.at(-1)?.id;
+    links.forEach((link) => {
+      if (link.hash === `#${current}`)
+        link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    queued = false;
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(markCurrent);
+      }
+    },
+    { passive: true },
+  );
+  markCurrent();
+</script>

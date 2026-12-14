@@ -1,0 +1,369 @@
+---
+import FloatingNav from './FloatingNav.astro';
+import Contact from './Contact.astro';
+import Icon from './Icon.astro';
+import TechnologyStrip from './TechnologyStrip.astro';
+import { portfolio, type Language } from '../data/portfolio';
+import { publicEmail } from '../data/contact';
+import '../styles/global.css';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const copy = portfolio[language];
+const other = portfolio[language === 'es' ? 'en' : 'es'];
+const {
+  title,
+  description,
+  anchors,
+  hero,
+  about,
+  experience,
+  services,
+  workflow,
+  technology,
+  education,
+} = copy;
+const spanishUrl = new URL('/', Astro.site);
+const englishUrl = new URL('/en/', Astro.site);
+const canonical = new URL(copy.path, Astro.site);
+const socialImage = new URL(`/og-diego-gelvez-${language}.png`, Astro.site);
+const mainId = language === 'es' ? 'contenido' : 'content';
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c1112" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-AR" href={spanishUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="x-default" href={spanishUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/source-sans-3-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content={copy.locale} />
+    <meta property="og:locale:alternate" content={other.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={title} />
+    <title>{title}</title>
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Diego Gelvez',
+        url: 'https://diegogelvez.ar/',
+        jobTitle: copy.hero.h1a,
+        email: `mailto:${publicEmail}`,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Córdoba',
+          addressCountry: 'AR',
+        },
+        sameAs: [
+          'https://github.com/dieemg',
+          'https://www.linkedin.com/in/dieemg/',
+        ],
+        knowsAbout: [
+          'Front-end',
+          'WordPress',
+          'WooCommerce',
+          'PHP',
+          'JavaScript',
+          'Artificial Intelligence APIs',
+        ],
+      })}
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href={'#' + mainId}>
+      {copy.skip}
+    </a>
+    <FloatingNav {language} {copy} />
+
+    <main id={mainId} tabindex="-1">
+      <section
+        class="hero"
+        id={anchors.hero}
+        aria-labelledby="hero-title"
+        tabindex="-1"
+      >
+        <div class="hero-status" data-hero-item>
+          <span class="status-dot" aria-hidden="true"></span>
+          {hero.status}
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <p class="hero-name" data-hero-item>
+              Diego Gelvez
+            </p>
+            <h1 id="hero-title">
+              <span class="hero-line">{hero.h1a}</span>
+              <span class="hero-line accent">{hero.h1b}</span>
+            </h1>
+          </div>
+          <div class="hero-aside" data-hero-item>
+            <p>{hero.subtitle}</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href={'#' + anchors.contact}>
+                {hero.ctaPrimary} <Icon name="arrow" />
+              </a>
+              <a
+                class="button button-text"
+                href={hero.ctaSecondaryHref}
+                download
+              >
+                {hero.ctaSecondary} <Icon name="download" />
+              </a>
+            </div>
+            <p class="hero-note">{hero.micro}</p>
+          </div>
+        </div>
+
+        <dl
+          class="hero-snapshot"
+          data-count={hero.snapshot.length}
+          data-hero-item
+        >
+          {hero.snapshot.map(({ label, value }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section
+        class="section intro"
+        id={anchors.about}
+        tabindex="-1"
+        aria-labelledby="about-title"
+      >
+        <div class="section-title">
+          <h2 id="about-title">{about.title}</h2>
+          <span aria-hidden="true">{about.sub}</span>
+        </div>
+        <div class="intro-copy reveal-content">
+          <p class="lead">{about.lead}</p>
+          <div class="copy-columns">
+            <p>{about.p1}</p>
+            <p>{about.p2}</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section experience-section"
+        id={anchors.experience}
+        tabindex="-1"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-title">
+          <h2 id="experience-title">{experience.title}</h2>
+          <span aria-hidden="true">{experience.sub}</span>
+        </div>
+        <div class="timeline reveal-content">
+          <span class="timeline-progress" aria-hidden="true"></span>
+          {experience.items.map((item) => (
+            <article class="timeline-entry">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <p class="timeline-period">{item.period}</p>
+              <div>
+                <h3>{item.company}</h3>
+                <p class="timeline-role">{item.role}</p>
+                <p class="timeline-description">{item.desc}</p>
+                <ul class="inline-list">
+                  {item.points.map((detail) => (
+                    <li>{detail}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        class="section specialties-section"
+        id={anchors.services}
+        tabindex="-1"
+        aria-labelledby="specialties-title"
+      >
+        {language === 'es' && (
+          <span
+            id="especialidades"
+            class="legacy-anchor"
+            data-anchor-for={anchors.services}
+          ></span>
+        )}
+        <div class="section-title">
+          <h2 id="specialties-title">{services.title}</h2>
+          <span aria-hidden="true">{services.sub}</span>
+        </div>
+        <div class="reveal-content">
+          <p class="services-intro">{services.intro}</p>
+          <div class="specialty-grid">
+            {services.items.map((item, index) => (
+              <article
+                class:list={[
+                  'specialty-item',
+                  index === services.items.length - 1 && 'specialty-item--wide',
+                ]}
+              >
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
+                <ul>
+                  {item.tags.map((detail) => (
+                    <li>{detail}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div class="section-cta">
+            <p>{services.ctaText}</p>
+            <a class="section-cta-link" href={'#' + anchors.contact}>
+              {services.ctaLink} <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section ai-section"
+        id={anchors.workflow}
+        tabindex="-1"
+        aria-labelledby="ai-title"
+      >
+        {language === 'es' && (
+          <span
+            id="ia"
+            class="legacy-anchor"
+            data-anchor-for={anchors.workflow}
+          ></span>
+        )}
+        <div class="section-title">
+          <h2 id="ai-title">{workflow.title}</h2>
+          <span aria-hidden="true">{workflow.sub}</span>
+        </div>
+        <div class="ai-intro reveal-content">
+          <p class="lead">{workflow.lead}</p>
+          <div>
+            <p>{workflow.p}</p>
+            <p class="ai-distinction">
+              <strong>{workflow.distTitle}</strong>
+              {workflow.distBody}
+            </p>
+          </div>
+        </div>
+
+        <ol class="process">
+          {workflow.steps.map((step, index) => (
+            <li class="process-step">
+              <div class="process-number">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section
+        class="section technologies-section"
+        id={anchors.technology}
+        tabindex="-1"
+        aria-labelledby="technologies-title"
+      >
+        <div class="section-title">
+          <h2 id="technologies-title">{technology.title}</h2>
+        </div>
+        <TechnologyStrip labels={technology} />
+      </section>
+
+      {education.items.length > 0 && (
+        <section
+          class="section education-section"
+          id={anchors.education}
+          tabindex="-1"
+          aria-labelledby="education-title"
+        >
+          <div class="section-title">
+            <h2 id="education-title">{education.title}</h2>
+            <span aria-hidden="true">{education.sub}</span>
+          </div>
+          <div class="education-list reveal-content">
+            {education.items.map((item) => (
+              <article>
+                <p>{item.type}</p>
+                <h3>{item.title}</h3>
+                <span>{item.desc}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section
+        class="contact"
+        id={anchors.contact}
+        aria-labelledby="contact-title"
+        tabindex="-1"
+      >
+        <Contact {copy} {language} />
+      </section>
+    </main>
+
+    <footer>
+      <span>
+        © {new Date().getFullYear()} Diego Gelvez<br />
+        {copy.footer.credit}
+      </span>
+      <span>{copy.footer.loc}</span>
+      <a href={'#' + anchors.hero}>
+        {copy.footer.top} <Icon name="arrow" />
+      </a>
+    </footer>
+
+    <script>
+      import '../scripts/interactions';
+    </script>
+  </body>
+</html>

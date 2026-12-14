@@ -1,0 +1,88 @@
+---
+import { projects } from '../data/projects';
+import Icon from './Icon.astro';
+---
+
+<section
+  id="proyectos"
+  class="section projects"
+  aria-labelledby="projects-title"
+>
+  <div class="section-heading">
+    <h2 id="projects-title">Proyectos destacados</h2>
+    <p>
+      Una selección de trabajos en los que participé, combinando desarrollo web,
+      WordPress, e-commerce, frontend e integraciones.
+    </p>
+  </div>
+  <div class="project-list">
+    {projects.map((project) => (
+      <article class="project" aria-labelledby={`project-${project.slug}`}>
+        <div class="project-image">
+          {project.url ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visitar ${project.name} (abre en una pestaña nueva)`}
+            >
+              <img
+                src={project.image}
+                width="640"
+                height="420"
+                loading="lazy"
+                decoding="async"
+                alt={`Captura del sitio ${project.name} publicada en el portfolio de Diego Gelvez`}
+              />
+            </a>
+          ) : (
+            <img
+              src={project.image}
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              alt={`Captura del proyecto ${project.name}`}
+            />
+          )}
+        </div>
+        <div class="project-content">
+          <h3 id={`project-${project.slug}`}>{project.name}</h3>
+          <p class="project-category">{project.category}</p>
+          <p class="project-description">{project.description}</p>
+          <div class="project-role">
+            <h4>Mi participación</h4>
+            <p>{project.participation}</p>
+          </div>
+          <ul
+            class="project-stack"
+            aria-label={`Tecnologías de ${project.name}`}
+          >
+            {project.stack.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          {project.url ? (
+            <a
+              class="text-link"
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visitar sitio
+              <span class="sr-only">
+                {' '}
+                de {project.name} (abre en una pestaña nueva)
+              </span>
+              <Icon name="external" />
+            </a>
+          ) : (
+            <p class="archive-note">
+              Proyecto de archivo · enlace por actualizar
+            </p>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

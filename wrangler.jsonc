@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "diego-gelvez-portfolio",
+  "main": "workers/contact.mjs",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "TURNSTILE_HOSTNAME": "diegogelvez.ar" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/api/contact", "/api/language"],
+  },
+  "send_email": [{ "name": "CONTACT_EMAIL", "remote": false }],
+  "secrets": { "required": ["CONTACT_FROM", "CONTACT_TO", "TURNSTILE_SECRET"] },
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE",
+      "namespace_id": "62061209",
+      "simple": { "limit": 12, "period": 60 },
+    },
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+  },
+}
