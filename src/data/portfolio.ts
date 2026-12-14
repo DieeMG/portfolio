@@ -146,7 +146,7 @@ export const portfolio = {
     footer: {
       loc: 'Córdoba, Argentina · Trabajo remoto',
       top: 'Volver arriba',
-      credit: 'Desarrollado por devAcid',
+      credit: 'Desarrollado por',
     },
     path: '/',
     locale: 'es_AR',
@@ -428,7 +428,7 @@ export const portfolio = {
     footer: {
       loc: 'Córdoba, Argentina · Remote work',
       top: 'Back to top',
-      credit: 'Developed by devAcid',
+      credit: 'Developed by',
     },
     path: '/en/',
     locale: 'en_US',

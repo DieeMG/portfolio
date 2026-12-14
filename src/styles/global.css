@@ -1532,7 +1532,7 @@ footer {
   font-size: 13px;
 }
 
-footer a {
+footer > a {
   display: inline-flex;
   align-items: center;
   justify-self: end;
